@@ -15,6 +15,12 @@ import { withBase } from "../utils/paths";
         <a class="button button-primary" href={site.docsUrl}>Read the docs</a>
         <a class="button button-secondary" href={site.githubUrl}>View GitHub</a>
       </div>
+      <p class="hero-support">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+        </svg>
+        <a href={withBase("/donate/#sponsorship")}>Help us go full-time — become a sponsor</a>
+      </p>
       <p class="hero-meta">Formerly rust-nostr · MIT · maintained in the open</p>
     </section>
 
@@ -109,18 +115,18 @@ import { withBase } from "../utils/paths";
       </div>
     </section>
 
-    <section class="docs-section glow-card reveal" aria-labelledby="docs-title">
+    <section class="support-section glow-card reveal" aria-labelledby="support-title">
       <div>
-        <p class="eyebrow">Documentation</p>
-        <h2 id="docs-title">Go deeper in the book.</h2>
+        <p class="eyebrow">Support</p>
+        <h2 id="support-title">Nostr Dev Kit is free — its development isn't.</h2>
         <p class="section-text">
-          The book contains installation notes, current APIs, and examples for every stack.
+          Sponsorships and donations fund the work and help us go full-time.
         </p>
       </div>
-      <a class="button button-primary docs-button" href={site.docsUrl}>
-        Open the book
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
+      <div class="support-actions">
+        <a class="button button-primary" href={withBase("/donate/#sponsorship")}>Become a sponsor</a>
+        <a class="button button-secondary" href={withBase("/donate/")}>Make a donation</a>
+      </div>
     </section>
   </main>
 </Base>

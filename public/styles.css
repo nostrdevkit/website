@@ -145,7 +145,7 @@ code {
 .hero,
 .section,
 .page,
-.docs-section,
+.support-section,
 .site-footer {
   width: min(1080px, calc(100% - 40px));
   margin-inline: auto;
@@ -275,7 +275,7 @@ html[data-theme="light"] .icon-moon { display: none; }
 
 .section-heading .eyebrow,
 .page-hero .eyebrow,
-.docs-section .eyebrow { margin-bottom: 14px; }
+.support-section .eyebrow { margin-bottom: 14px; }
 
 .pulse {
   width: 7px;
@@ -351,6 +351,23 @@ h3 {
   letter-spacing: 0.01em;
 }
 
+.hero-support {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 20px 0 0;
+  color: var(--subtle);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.hero-support svg { color: var(--accent-2); }
+
+.hero-support a { color: var(--accent-2); font-weight: 600; }
+
+.hero-support a:hover { color: var(--text); }
+
 /* ============ buttons ============ */
 
 .button {
@@ -378,10 +395,6 @@ html[data-theme="light"] .button-primary { box-shadow: 0 10px 28px rgba(109, 74,
 
 .button-secondary:hover { border-color: rgba(139, 92, 246, 0.5); transform: translateY(-1px); }
 
-.arrow { transition: transform 0.15s; }
-
-.docs-button:hover .arrow { transform: translateX(3px); }
-
 /* external-link indicator on repo cards */
 
 a.principle::after {
@@ -405,7 +418,7 @@ a.principle:hover::after { opacity: 1; transform: none; }
   to { opacity: 1; transform: none; }
 }
 
-.hero .eyebrow, .hero h1, .hero .hero-text, .hero .hero-actions, .hero .hero-meta { animation: rise 0.7s ease backwards; }
+.hero .eyebrow, .hero h1, .hero .hero-text, .hero .hero-actions, .hero .hero-support, .hero .hero-meta { animation: rise 0.7s ease backwards; }
 
 .hero .eyebrow {
   padding: 0;
@@ -419,10 +432,11 @@ a.principle:hover::after { opacity: 1; transform: none; }
 .hero h1 { animation-delay: 0.08s; }
 .hero .hero-text { animation-delay: 0.16s; }
 .hero .hero-actions { animation-delay: 0.24s; }
+.hero .hero-support { animation-delay: 0.27s; }
 .hero .hero-meta { animation-delay: 0.3s; }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero .eyebrow, .hero h1, .hero .hero-text, .hero .hero-actions, .hero .hero-meta { animation: none; }
+  .hero .eyebrow, .hero h1, .hero .hero-text, .hero .hero-actions, .hero .hero-support, .hero .hero-meta { animation: none; }
 }
 
 /* ============ sections ============ */
@@ -684,9 +698,9 @@ html[data-theme="light"] .why-points li:hover svg { border-color: rgba(109, 74, 
 
 .glow-card:hover::before { opacity: 1; }
 
-/* ============ docs CTA ============ */
+/* ============ support card ============ */
 
-.docs-section {
+.support-section {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 32px;
@@ -700,11 +714,18 @@ html[data-theme="light"] .why-points li:hover svg { border-color: rgba(109, 74, 
   overflow: hidden;
 }
 
-html[data-theme="light"] .docs-section {
+html[data-theme="light"] .support-section {
   background: linear-gradient(120deg, rgba(109, 74, 255, 0.07), rgba(96, 165, 250, 0.05) 60%, transparent);
 }
 
-.docs-button { white-space: nowrap; }
+.support-section h2 {
+  margin-bottom: 14px;
+  font-size: clamp(26px, 3.2vw, 32px);
+}
+
+.support-section .section-text { margin: 0; }
+
+.support-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* ============ inner pages ============ */
 
@@ -1054,14 +1075,14 @@ html[data-theme="light"] .member-links a:hover {
   .donate-panel { grid-template-columns: 1fr; gap: 24px; padding: 30px 28px; }
   .stack { padding: 20px; }
   .slab { padding: 15px 16px; }
-  .docs-section { grid-template-columns: 1fr; padding: 36px; }
-  .docs-button { justify-self: start; }
+  .support-section { grid-template-columns: 1fr; gap: 24px; padding: 34px 28px; }
+  .support-actions { justify-self: start; }
 }
 
 @media (max-width: 620px) {
   :root { --header-h: 53px; }
 
-  .header-inner, .hero, .section, .page, .docs-section, .site-footer {
+  .header-inner, .hero, .section, .page, .support-section, .site-footer {
     width: min(100% - 28px, 1080px);
   }
 
@@ -1086,8 +1107,6 @@ html[data-theme="light"] .member-links a:hover {
   .copy-field { flex-wrap: wrap; }
   .copy-field .field-name { width: 100%; }
   .copy-field code { flex: 1 1 auto; }
-
-  .docs-section { padding: 30px 24px; }
 
   .site-footer { grid-template-columns: 1fr; }
   .footer-links { flex-wrap: wrap; gap: 32px; }
