@@ -1,29 +1,57 @@
 // Nostr Dev Kit — site behaviour: theme toggle, cursor glow, reveal on scroll
 
 (function () {
-  // --- theme toggle (persisted; initial theme applied inline in <head>) ---
+  // --- theme: system / light / dark (persisted; resolved theme applied inline in <head>) ---
   const root = document.documentElement;
   const toggle = document.getElementById("theme-toggle");
+  const media = window.matchMedia
+    ? window.matchMedia("(prefers-color-scheme: dark)")
+    : { matches: false, addEventListener: null, addListener: null };
+  const MODES = ["system", "light", "dark"];
 
-  function applyTheme(theme) {
-    root.setAttribute("data-theme", theme);
-    if (toggle) {
-      toggle.setAttribute(
-        "aria-label",
-        "Switch to " + (theme === "dark" ? "light" : "dark") + " theme"
-      );
+  function storedMode() {
+    try {
+      const value = localStorage.getItem("ndk-theme");
+      return MODES.includes(value) ? value : "system";
+    } catch {
+      return "system";
     }
   }
 
+  function resolvedTheme(mode) {
+    return mode === "system" ? (media.matches ? "dark" : "light") : mode;
+  }
+
+  function apply(mode) {
+    const resolved = resolvedTheme(mode);
+    root.setAttribute("data-theme", resolved);
+    root.setAttribute("data-theme-mode", mode);
+    if (toggle) {
+      const next = MODES[(MODES.indexOf(mode) + 1) % MODES.length];
+      const label = "Theme: " + mode + " (" + resolved + ") — switch to " + next;
+      toggle.setAttribute("aria-label", label);
+      toggle.setAttribute("title", label);
+    }
+  }
+
+  apply(storedMode());
+
   if (toggle) {
     toggle.addEventListener("click", () => {
-      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      applyTheme(next);
+      const mode = MODES[(MODES.indexOf(storedMode()) + 1) % MODES.length];
+      apply(mode);
       try {
-        localStorage.setItem("ndk-theme", next);
+        localStorage.setItem("ndk-theme", mode);
       } catch {}
     });
   }
+
+  // follow live system changes while in "system" mode
+  const onSystemChange = () => {
+    if (storedMode() === "system") apply("system");
+  };
+  if (media.addEventListener) media.addEventListener("change", onSystemChange);
+  else if (media.addListener) media.addListener(onSystemChange);
 
   // --- click-to-copy fields ---
 document.querySelectorAll("[data-copy]").forEach((el) => {

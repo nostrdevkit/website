@@ -40,7 +40,7 @@ const structuredData = [
 ];
 ---
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-theme-mode="system">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -73,10 +73,15 @@ const structuredData = [
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     <script is:inline>
       try {
-        const stored = localStorage.getItem("ndk-theme");
-        if (stored === "light" || stored === "dark") {
-          document.documentElement.setAttribute("data-theme", stored);
-        }
+        var stored = localStorage.getItem("ndk-theme");
+        var mode = stored === "light" || stored === "dark" ? stored : "system";
+        var theme = mode !== "system"
+          ? mode
+          : window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches
+            ? "light"
+            : "dark";
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.setAttribute("data-theme-mode", mode);
       } catch {}
     </script>
     <link rel="stylesheet" href={withBase("/styles.css")} />
@@ -101,7 +106,11 @@ const structuredData = [
           <a href={withBase("/team/")}>Team</a>
           <a href={site.repositoryUrl}>GitHub</a>
           <a class="nav-action" href={withBase("/donate/")}>Donate</a>
-          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Toggle theme">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Theme: system" title="Theme: system — click to cycle light / dark / system">
+            <svg class="icon-system" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none" />
+            </svg>
             <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
               <circle cx="12" cy="12" r="4" />
               <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />

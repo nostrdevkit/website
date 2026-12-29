@@ -227,8 +227,14 @@ html[data-theme="light"] .nav-action { border-color: rgba(109, 74, 255, 0.35); b
 
 .theme-toggle:hover { color: var(--text); border-color: rgba(192, 132, 252, 0.5); }
 
-html[data-theme="dark"] .icon-sun { display: none; }
-html[data-theme="light"] .icon-moon { display: none; }
+.icon-system { display: none; }
+
+html[data-theme-mode="dark"] .icon-sun,
+html[data-theme-mode="light"] .icon-moon,
+html[data-theme-mode="system"] .icon-sun,
+html[data-theme-mode="system"] .icon-moon { display: none; }
+
+html[data-theme-mode="system"] .icon-system { display: block; }
 
 /* ============ hero ============ */
 
