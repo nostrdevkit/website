@@ -745,7 +745,8 @@ html[data-theme="light"] .donate-panel.featured {
   background: linear-gradient(120deg, rgba(109, 74, 255, 0.08), rgba(109, 74, 255, 0.03) 55%, transparent);
 }
 
-.donate-panel.sustained {
+.donate-panel.sponsorship {
+  scroll-margin-top: 90px;
   background: linear-gradient(120deg, rgba(96, 165, 250, 0.06), transparent 55%);
 }
 
